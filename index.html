@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seawolves UTM Link Builder | SOAR Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <span class="eyebrow">SOAR Media x Seattle Seawolves</span>
+        <h1>Campaign link builder</h1>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-view="build" role="tab">Build a link</button>
+        <button class="tab" data-view="registry" role="tab">Link registry <span id="regCount" class="pill">0</span></button>
+        <button class="tab" data-view="help" role="tab">How tracking works</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ================= BUILD ================= -->
+    <section id="view-build" class="view">
+      <div class="grid">
+        <form id="form" class="card" autocomplete="off">
+          <h2>1. Where does the link go?</h2>
+          <label for="dest">Destination URL</label>
+          <input id="dest" type="url" placeholder="https://www.seawolves.rugby/tickets" required>
+          <div id="destPicks" class="chips"></div>
+          <p id="destWarn" class="warn" hidden></p>
+
+          <h2>2. Where will it be posted?</h2>
+          <label for="channel">Channel</label>
+          <select id="channel" required></select>
+
+          <div class="row">
+            <div>
+              <label for="source">utm_source</label>
+              <select id="sourceSel"></select>
+              <input id="sourceFree" type="text" hidden>
+            </div>
+            <div>
+              <label for="medium">utm_medium</label>
+              <input id="medium" type="text" readonly>
+            </div>
+          </div>
+
+          <h2>3. What campaign?</h2>
+          <div class="row">
+            <div class="narrow">
+              <label for="year">Year</label>
+              <input id="year" type="number" min="2024" max="2035">
+            </div>
+            <div>
+              <label for="campaign">Campaign</label>
+              <input id="campaign" list="campaignList" type="text" placeholder="season-tickets" required>
+              <datalist id="campaignList"></datalist>
+            </div>
+          </div>
+
+          <h2>4. Which post?</h2>
+          <div class="row three">
+            <div>
+              <label for="cdate">Post date</label>
+              <input id="cdate" type="date">
+            </div>
+            <div>
+              <label for="format">Format</label>
+              <select id="format"></select>
+            </div>
+            <div>
+              <label for="variant">Variant <span class="opt">(optional)</span></label>
+              <input id="variant" type="text" placeholder="a, b, hero-photo">
+            </div>
+          </div>
+
+          <label for="term">utm_term <span class="opt">(optional, e.g. ad audience)</span></label>
+          <input id="term" type="text" placeholder="">
+
+          <label for="notes">Notes <span class="opt">(internal only, not in link)</span></label>
+          <input id="notes" type="text" placeholder="e.g. Tavai signing graphic, IG feed">
+
+          <label for="owner">Created by</label>
+          <input id="owner" type="text" placeholder="your name">
+        </form>
+
+        <aside class="card result">
+          <h2>Your link</h2>
+          <div class="params" id="params"></div>
+          <label>Full tracked URL</label>
+          <div class="url" id="fullUrl">Fill in the form to build a link.</div>
+          <div class="actions">
+            <button id="copyBtn" class="btn primary" type="button" disabled>Copy link</button>
+            <button id="saveBtn" class="btn" type="button" disabled>Save to registry</button>
+            <button id="resetBtn" class="btn ghost" type="button">Clear</button>
+          </div>
+          <p id="dupWarn" class="warn" hidden></p>
+
+          <h3>Shorten it (optional)</h3>
+          <p class="small">Copy the link above, shorten it in the free shortener, then paste the short link here before saving. The UTM tags still work through a short link.</p>
+          <div class="actions">
+            <a class="btn ghost" href="https://bitly.com/" target="_blank" rel="noopener">Open Bitly</a>
+            <a class="btn ghost" href="https://tinyurl.com/" target="_blank" rel="noopener">Open TinyURL</a>
+          </div>
+          <label for="shortUrl">Short link</label>
+          <input id="shortUrl" type="url" placeholder="https://bit.ly/...">
+
+          <p id="toast" class="toast" hidden></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= REGISTRY ================= -->
+    <section id="view-registry" class="view" hidden>
+      <div class="card">
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="Search campaign, source, notes...">
+          <label class="check"><input id="showArchived" type="checkbox"> Show archived</label>
+          <span class="spacer"></span>
+          <button id="exportBtn" class="btn" type="button">Export CSV</button>
+          <label class="btn ghost file">Import CSV<input id="importFile" type="file" accept=".csv" hidden></label>
+        </div>
+        <p class="small">Saved in this browser only. Export CSV and paste it into the shared Google Sheet (or import a teammate's CSV) to keep everyone's links in one place.</p>
+        <div class="tablewrap">
+          <table id="regTable">
+            <thead>
+              <tr>
+                <th>ID</th><th>Created</th><th>Campaign</th><th>Source / medium</th>
+                <th>Content</th><th>Destination</th><th>Link</th><th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="emptyReg" class="small">No links saved yet.</p>
+      </div>
+    </section>
+
+    <!-- ================= HELP ================= -->
+    <section id="view-help" class="view" hidden>
+      <div class="card prose">
+        <h2>How the tracking works</h2>
+        <p>The tags on the end of each link (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code>, <code>utm_id</code>) are read by Google Analytics 4 on seawolves.rugby and by Shopify on the store. Nothing needs to be connected to this tool. A short link just forwards to the full tagged link, so the tags still arrive.</p>
+
+        <h3>Where to see results</h3>
+        <ul>
+          <li><b>GA4:</b> Reports → Acquisition → Traffic acquisition. Change the table dimension to <i>Session source / medium</i> or <i>Session campaign</i>. Add <i>Session manual ad content</i> as a secondary dimension to see individual posts.</li>
+          <li><b>Shopify:</b> Analytics → Reports → Sessions by UTM / Sales attributed to marketing, grouped by UTM campaign, source and medium.</li>
+          <li><b>Short link clicks:</b> the shortener's dashboard (Bitly's free plan shows basic counts only).</li>
+          <li><b>Looker Studio:</b> one dashboard joining GA4 with the exported registry on the link ID (<code>utm_id</code>).</li>
+        </ul>
+
+        <h3>Rules this tool enforces</h3>
+        <ul>
+          <li>Everything is lowercase with hyphens. GA4 treats <code>Instagram</code> and <code>instagram</code> as different sources.</li>
+          <li>Medium is locked per channel so traffic lands in the right GA4 channel: <code>social</code> → Organic Social, <code>paid-social</code> → Paid Social, <code>email</code> → Email, <code>referral</code> → Referral.</li>
+          <li><code>pr</code> and <code>print</code> show as "Unassigned" in GA4 until two custom channel groups are added (Admin → Data display → Channel groups): <b>Earned / PR</b> (medium exactly <code>pr</code>) and <b>QR / Offline</b> (medium exactly <code>print</code>).</li>
+          <li>Never put "shop" in a campaign name. GA4 moves it into Organic Shopping. Use "merch".</li>
+          <li>Never use UTM links on the Seawolves site itself (internal links). It restarts the visit and wipes the real source.</li>
+          <li>Merch links should go straight to shop.seawolves.rugby, not through the main site.</li>
+        </ul>
+
+        <h3>Why short-link clicks are higher than GA4 sessions</h3>
+        <p>The shortener counts every click, including repeats, bots and link previews in apps like iMessage and Slack. GA4 only counts visits where the page loaded and analytics was allowed to run. Show both numbers, clearly labelled, and watch the trend rather than the gap.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">Built by SOAR Media. Values are set in <code>config.js</code>.</footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
