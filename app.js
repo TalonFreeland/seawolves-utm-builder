@@ -332,5 +332,22 @@
     })
   );
 
+  // shared helpers for campaign.js
+  window.UTM_APP = {
+    slug, copy, esc, cleanDestination, dupKey,
+    newId: (year) => newId(year),
+    registry: () => registry,
+    addLinks(rows) {
+      rows.forEach((r) => registry.unshift(r));
+      save(LS_REG, registry);
+      renderRegistry();
+    },
+    rememberCampaign(camp) {
+      const camps = load(LS_CAMP, []);
+      if (camp && !C.campaigns.includes(camp) && !camps.includes(camp)) { camps.push(camp); save(LS_CAMP, camps); refreshCampaignList(); }
+    },
+    owner: (v) => (v === undefined ? load(LS_OWNER, "") : save(LS_OWNER, v)),
+  };
+
   onChannel(); update(); renderRegistry();
 })();

@@ -140,3 +140,16 @@ code { background: var(--panel); padding: 1px 5px; font-size: 12.5px; color: var
 
 .foot { color: var(--muted); font-size: 12px; padding-top: 10px; padding-bottom: 30px; border-top: 1px solid var(--line); }
 .foot a { color: var(--orange); text-decoration: none; }
+
+/* campaign set */
+#view-set .card + .card { margin-top: 20px; }
+.placements { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 12px 0 4px; }
+.place { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 12px; border: 1px solid var(--line); cursor: pointer; font-weight: 400; }
+.place:hover { border-color: var(--orange); }
+.place:has(input:checked) { border-color: var(--black); background: var(--panel); }
+.place input { width: auto; margin-top: 3px; accent-color: var(--orange); }
+.place b { display: block; font-weight: 500; color: var(--black); }
+.place small { color: var(--muted); font-size: 12px; font-family: ui-monospace, Consolas, monospace; }
+.linkcell { display: block; word-break: break-all; max-width: 560px; }
+#setTable td input { min-width: 170px; padding: 7px 9px; font-size: 13px; }
+.dup { color: var(--orange); font-size: 12px; font-weight: 500; }

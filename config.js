@@ -55,6 +55,23 @@ window.UTM_CONFIG = {
     { id: "qr",        group: "Offline",        label: "QR code / print",     sourceFree: true, sourceHint: "placement, e.g. stadium-poster, flyer", medium: "print" },
   ],
 
+  // Placements for the "campaign set" tab: one link per ticked placement.
+  // `channel` must match a channel id above. `on: true` = ticked by default.
+  placements: [
+    { id: "email",     label: "Email (Mailchimp)",        channel: "mc", format: "email-button", on: true },
+    { id: "ig-story",  label: "Instagram story (link sticker)", channel: "ig", format: "story",  on: true },
+    { id: "ig-bio",    label: "Instagram bio link",       channel: "ig", format: "bio-link",     on: true },
+    { id: "fb-post",   label: "Facebook post",            channel: "fb", format: "post",         on: true },
+    { id: "fb-story",  label: "Facebook story",           channel: "fb", format: "story" },
+    { id: "x-post",    label: "X post",                   channel: "x",  format: "post",         on: true },
+    { id: "tt-bio",    label: "TikTok bio link",          channel: "tt", format: "bio-link" },
+    { id: "li-post",   label: "LinkedIn post",            channel: "li", format: "post" },
+    { id: "yt-desc",   label: "YouTube description",      channel: "yt", format: "video" },
+    { id: "linktree",  label: "Linktree button",          channel: "lt", format: "bio-link" },
+    { id: "shop-email",label: "Shopify Email",            channel: "se", format: "email-button" },
+    { id: "sms",       label: "SMS",                      channel: "sms", format: "other" },
+  ],
+
   // Content formats (used in utm_content: yyyymmdd-format-variant)
   formats: [
     "post", "reel", "story", "carousel", "video", "bio-link",

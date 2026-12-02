@@ -16,7 +16,8 @@
         <img src="https://soarmedia.agency/cdn/shop/files/cropped-SOAR_Tagline-ONE_BLACKORANGE-252x84.png" alt="SOAR Media" width="144" height="48">
       </a>
       <nav class="tabs" role="tablist">
-        <button class="tab active" data-view="build" role="tab">build a link</button>
+        <button class="tab active" data-view="set" role="tab">campaign set</button>
+        <button class="tab" data-view="build" role="tab">single link</button>
         <button class="tab" data-view="registry" role="tab">link registry <span id="regCount" class="pill">0</span></button>
         <button class="tab" data-view="help" role="tab">how tracking works</button>
       </nav>
@@ -32,8 +33,71 @@
   </section>
 
   <main class="wrap">
+    <!-- ================= CAMPAIGN SET ================= -->
+    <section id="view-set" class="view">
+      <div class="card" id="setForm">
+        <h2>1. Campaign details</h2>
+        <div class="row">
+          <div>
+            <label for="sDest">Destination URL</label>
+            <input id="sDest" type="url" placeholder="https://www.seawolves.rugby/tickets">
+            <div id="sDestPicks" class="chips"></div>
+          </div>
+          <div>
+            <div class="row">
+              <div>
+                <label for="sYear">Year</label>
+                <input id="sYear" type="number" min="2024" max="2035">
+              </div>
+              <div>
+                <label for="sDate">Launch date</label>
+                <input id="sDate" type="date">
+              </div>
+            </div>
+            <label for="sCampaign">Campaign</label>
+            <input id="sCampaign" list="campaignList" type="text" placeholder="season-tickets">
+          </div>
+        </div>
+        <p id="sWarn" class="warn" hidden></p>
+
+        <h2>2. Where is it going out?</h2>
+        <p class="small">Tick every place this campaign will be posted. Each one gets its own link, so you can see which platform drove the clicks. Instagram feed posts can't hold a clickable link, so use the story sticker or bio link.</p>
+        <div id="placements" class="placements"></div>
+        <div class="row">
+          <div>
+            <label for="sVariant">Variant <span class="opt">(optional, e.g. a, b, hero-photo)</span></label>
+            <input id="sVariant" type="text">
+          </div>
+          <div>
+            <label for="sOwner">Created by</label>
+            <input id="sOwner" type="text" placeholder="your name">
+          </div>
+        </div>
+        <div class="actions">
+          <button id="sGenerate" class="btn primary" type="button">generate links</button>
+        </div>
+      </div>
+
+      <div class="card" id="setOut" hidden>
+        <h2>3. Your campaign links</h2>
+        <p class="small">Copy each link into its platform. To shorten, paste the link into a free shortener and paste the short link back into its row before saving. Bitly's free plan allows only 5 links a month; TinyURL free has no limit.</p>
+        <div class="tablewrap">
+          <table id="setTable">
+            <thead><tr><th>Placement</th><th>Tracked link</th><th>Short link (optional)</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="actions">
+          <button id="sCopyAll" class="btn" type="button">copy all</button>
+          <button id="sCsv" class="btn" type="button">download csv</button>
+          <button id="sSave" class="btn primary" type="button">save all to registry</button>
+        </div>
+        <p id="sToast" class="toast" hidden></p>
+      </div>
+    </section>
+
     <!-- ================= BUILD ================= -->
-    <section id="view-build" class="view">
+    <section id="view-build" class="view" hidden>
       <div class="grid">
         <form id="form" class="card" autocomplete="off">
           <h2>1. Where does the link go?</h2>
@@ -183,5 +247,6 @@
 
   <script src="config.js"></script>
   <script src="app.js"></script>
+  <script src="campaign.js"></script>
 </body>
 </html>
