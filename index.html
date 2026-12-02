@@ -6,23 +6,30 @@
   <title>Seawolves UTM Link Builder | SOAR Media</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="top">
-    <div class="wrap">
-      <div class="brand">
-        <span class="eyebrow">SOAR Media x Seattle Seawolves</span>
-        <h1>Campaign link builder</h1>
-      </div>
+    <div class="wrap bar">
+      <a class="logo" href="https://soarmedia.agency/" target="_blank" rel="noopener">
+        <img src="https://soarmedia.agency/cdn/shop/files/cropped-SOAR_Tagline-ONE_BLACKORANGE-252x84.png" alt="SOAR Media" width="144" height="48">
+      </a>
       <nav class="tabs" role="tablist">
-        <button class="tab active" data-view="build" role="tab">Build a link</button>
-        <button class="tab" data-view="registry" role="tab">Link registry <span id="regCount" class="pill">0</span></button>
-        <button class="tab" data-view="help" role="tab">How tracking works</button>
+        <button class="tab active" data-view="build" role="tab">build a link</button>
+        <button class="tab" data-view="registry" role="tab">link registry <span id="regCount" class="pill">0</span></button>
+        <button class="tab" data-view="help" role="tab">how tracking works</button>
       </nav>
     </div>
   </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">SOAR Media x Seattle Seawolves</span>
+      <h1>Campaign<br>Link Builder</h1>
+      <p>Clean, consistent UTM links for every post, email, press hit and partner, so we can see exactly which platform drives the clicks.</p>
+    </div>
+  </section>
 
   <main class="wrap">
     <!-- ================= BUILD ================= -->
@@ -172,7 +179,7 @@
     </section>
   </main>
 
-  <footer class="wrap foot">Built by SOAR Media. Values are set in <code>config.js</code>.</footer>
+  <footer class="wrap foot">Built by <a href="https://soarmedia.agency/" target="_blank" rel="noopener">SOAR Media</a> for the Seattle Seawolves. Values are set in <code>config.js</code>.</footer>
 
   <script src="config.js"></script>
   <script src="app.js"></script>

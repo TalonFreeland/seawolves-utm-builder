@@ -161,7 +161,7 @@
     ];
     if (v.term) params.push(["utm_term", v.term]);
 
-    $("params").innerHTML = params.map(([k, val]) => `<dt>${k}</dt><dd>${val ? esc(val) : '<span style="color:#B4540A">missing</span>'}</dd>`).join("");
+    $("params").innerHTML = params.map(([k, val]) => `<dt>${k}</dt><dd>${val ? esc(val) : '<span class="missing">missing</span>'}</dd>`).join("");
 
     if (ready) {
       const u = new URL(dest.url.toString());
